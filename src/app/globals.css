@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f1f2e7;
+  --background-secondary: #eaebdd;
+  --surface: #ffffff;
+  --surface-elevated: #fafaf4;
+  --surface-dark: #19140e;
+  --surface-dark-elevated: #241e16;
+  --primary: #ffaa00;
+  --primary-hover: #e99b00;
+  --primary-text: #a86500;
+  --primary-foreground: #19140e;
+  --accent: #ffaa00;
+  --accent-foreground: #19140e;
+  --foreground: #19140e;
+  --foreground-secondary: #57544d;
+  --muted: #67645c;
+  --border: #e5e3d8;
+  --border-dark: #332b20;
+  --ring: #a86500;
+}
+
+.dark {
+  --background: #19140e;
+  --background-secondary: #241e16;
+  --surface: #241e16;
+  --surface-elevated: #2d251b;
+  --surface-dark: #120e09;
+  --surface-dark-elevated: #1c160f;
+  --primary: #ffaa00;
+  --primary-hover: #e99b00;
+  --primary-text: #ffaa00;
+  --primary-foreground: #19140e;
+  --accent: #ffaa00;
+  --accent-foreground: #19140e;
+  --foreground: #f1f2e7;
+  --foreground-secondary: #d4d1c5;
+  --muted: #a9a496;
+  --border: #3a3124;
+  --border-dark: #3a3124;
+  --ring: #ffaa00;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-text: var(--primary-text);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-dark: var(--border-dark);
+  --color-ring: var(--ring);
+
+  --font-heading: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.group:hover .animate-marquee,
+.marquee-pause:hover .animate-marquee,
+.marquee-paused .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none !important;
+  }
 }
